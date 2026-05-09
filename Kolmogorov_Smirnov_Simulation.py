@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from scipy import stats
 
-df = pd.read_csv(r" ") #Masukin satu kolom dataset di sini 
+df = pd.read_csv(r" ") #Buat Dataset
 
 # 1. Hipotesis
 print("H0: Data Berdistribusi Normal")
@@ -15,7 +15,7 @@ print(f"Taraf Signifikansi: {alpha}")
 print("="*50)
 
 # 3. Uji Statistik
-data = df['curah_hujan_per_bulan'].dropna().sort_values().reset_index(drop=True)
+data = df[''].dropna().sort_values().reset_index(drop=True) #Satu Data Kolom
 n = len(data)
 
 # a. Data sudah diurutkan dari terkecil ke terbesar
