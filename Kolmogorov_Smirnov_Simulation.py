@@ -4,32 +4,30 @@ from scipy import stats
 
 df = pd.read_csv(r" ") #Buat Dataset
 
-# 1. Hipotesis
+
 print("H0: Data Berdistribusi Normal")
 print("Ha: Data Tidak Berdistribusi Normal")
 print("="*50)
 
-# 2. Taraf Signifikansi
+#Taraf Signifikansi
 alpha = 0.05
 print(f"Taraf Signifikansi: {alpha}")
 print("="*50)
 
-# 3. Uji Statistik
+# Uji Statistik
 data = df[''].dropna().sort_values().reset_index(drop=True) #Satu Data Kolom
 n = len(data)
-
-# a. Data sudah diurutkan dari terkecil ke terbesar
 print(f"Jumlah data (n): {n}")
 
-# b. Hitung ECDF - Fn(x)
+# ECDF - Fn(x)
 ecdf = np.arange(1, n+1) / n
 
-# c. Hitung CDF Teoritis - F(x) menggunakan distribusi normal
+#CDF Teoritis - F(x) pake distribusi normal
 mean = data.mean()
 std = data.std()
 cdf_teoritis = stats.norm.cdf(data, loc=mean, scale=std)
 
-# d. Hitung D = max |Fn(x) - F(x)|
+#D = max |Fn(x) - F(x)|
 selisih = np.abs(ecdf - cdf_teoritis)
 D_hitung = selisih.max()
 
@@ -52,9 +50,11 @@ print("="*50)
 _, p_value = stats.kstest(data, 'norm', args=(mean, std))
 print(f"P-value: {p_value:.4f}")
 
-# 5. Kesimpulan
 print("="*50)
 if p_value > alpha:
     print("KESIMPULAN: Terima H0 → Data Berdistribusi Normal")
 else:
     print("KESIMPULAN: Tolak H0 → Data Tidak Berdistribusi Normal")
+
+#Sumber Referensi
+#Sianturi, Rektor. (2025). UJI NORMALITAS SEBAGAI SYARAT PENGUJIAN HIPOTESIS. JURNAL PEMBELAJARAN DAN MATEMATIKA SIGMA (JPMS). 11. 1-14. 10.36987/jpms.v11i1.7091
